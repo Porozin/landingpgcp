@@ -129,36 +129,51 @@ echo ""
 if [ "${1}" = "publicar" ]; then
   echo "🚀  Publicando no GitHub Pages..."
   REPO_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+  PROJECT_PATH="projects/$(basename "$SCRIPT_DIR")/index.html"
 
   cd "$REPO_DIR"
-  git add "projects/rift-studios-portfolio/index.html"
-  git commit -m "site: apply theme '$ESTILO' — $NOME_EMPRESA" 2>/dev/null || echo "   (sem mudanças para commitar)"
-  git push origin main
+
+  # Adiciona tudo do projeto atual + arquivos do sistema
+  git add -A
+  git commit -m "site: $ESTILO — $NOME_EMPRESA — $(date +%Y-%m-%d)" 2>/dev/null || echo "   Nenhuma mudança nova."
+  git push origin main 2>&1 | tail -3 || true
+
+  PAGES_URL="https://${GITHUB_USER}.github.io/${GITHUB_REPO}/projects/$(basename "$SCRIPT_DIR")/"
 
   echo ""
   echo "✅  Publicado!"
-  echo "   URL: https://${GITHUB_USER}.github.io/${GITHUB_REPO}/projects/rift-studios-portfolio/"
-  echo "   (pode levar 1-2 min para o GitHub Pages atualizar)"
+  echo ""
+  echo "   🌐  $PAGES_URL"
+  echo ""
+  echo "   ℹ️   Se for a primeira vez, ative o GitHub Pages:"
+  echo "        github.com/${GITHUB_USER}/${GITHUB_REPO}/settings/pages"
+  echo "        → Source: Deploy from a branch"
+  echo "        → Branch: main / folder: / (root)"
+  echo "        → Save"
   echo ""
 fi
 
-# --- Abre no browser ---
-if [ "${1}" != "publicar" ] || [ "${1}" = "preview" ]; then
+# --- Abre no browser (sempre, exceto se passou 'publicar' sem preview) ---
+if [ "${1}" = "publicar" ]; then
+  PAGES_URL="https://${GITHUB_USER}.github.io/${GITHUB_REPO}/projects/$(basename "$SCRIPT_DIR")/"
+  if command -v xdg-open &>/dev/null; then
+    xdg-open "$PAGES_URL" 2>/dev/null &
+  fi
+else
   if command -v xdg-open &>/dev/null; then
     xdg-open "$OUT" 2>/dev/null &
-    echo "🌐  Abrindo no browser..."
+    echo "🌐  Abrindo no browser (local)..."
   elif command -v open &>/dev/null; then
     open "$OUT" 2>/dev/null &
-    echo "🌐  Abrindo no browser..."
   else
-    echo "🌐  Abra manualmente:"
-    echo "   file://$OUT"
+    echo "🌐  Abra: file://$OUT"
   fi
 fi
 
 echo ""
 echo "============================================"
-echo "  Para mudar tema: edite config.sh → ESTILO"
-echo "  Para publicar:   ./aplicar.sh publicar"
+echo "  Mudar tema:    edite config.sh → ESTILO"
+echo "  Ver resultado: ./aplicar.sh"
+echo "  Publicar:      ./aplicar.sh publicar"
 echo "============================================"
 echo ""
