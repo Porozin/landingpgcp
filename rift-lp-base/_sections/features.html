@@ -1,0 +1,158 @@
+<!-- =============================================
+   FEATURES / BENEFÍCIOS — grid de cards
+   
+   COMO PERSONALIZAR:
+   - [EYEBROW]       → label da seção
+   - [TITULO]        → headline da seção
+   - [SUBTITULO]     → parágrafo de suporte (ou remova)
+   - [FEAT_N_ICON]   → SVG do ícone (veja exemplos abaixo)
+   - [FEAT_N_TITULO] → título de cada feature
+   - [FEAT_N_DESC]   → descrição de 1-2 frases
+   
+   ÍCONES SUGERIDOS (SVG inline, stroke style):
+   Localize ou substitua por qualquer SVG 24x24 de:
+   https://lucide.dev  ou  https://phosphoricons.com
+   ============================================= -->
+
+<section class="features section" id="servicos" aria-labelledby="features-title">
+  <div class="container">
+
+    <!-- Header da seção -->
+    <div class="features__header text-center">
+      <span class="eyebrow">[EYEBROW]</span>
+      <h2 id="features-title">[TITULO]</h2>
+      <p class="lead prose--center">[SUBTITULO]</p>
+    </div>
+
+    <!-- Grid de cards -->
+    <div class="features__grid" role="list">
+
+      <!-- Card 1 -->
+      <article class="feature-card" role="listitem">
+        <div class="feature-card__icon" aria-hidden="true">
+          <!-- Exemplo: ícone de check-circle -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/>
+          </svg>
+        </div>
+        <h3 class="feature-card__title">[FEAT_1_TITULO]</h3>
+        <p class="feature-card__desc">[FEAT_1_DESC]</p>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="feature-card" role="listitem">
+        <div class="feature-card__icon" aria-hidden="true">
+          <!-- Exemplo: ícone de smartphone -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+        </div>
+        <h3 class="feature-card__title">[FEAT_2_TITULO]</h3>
+        <p class="feature-card__desc">[FEAT_2_DESC]</p>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="feature-card" role="listitem">
+        <div class="feature-card__icon" aria-hidden="true">
+          <!-- Exemplo: ícone de zap/raio -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <h3 class="feature-card__title">[FEAT_3_TITULO]</h3>
+        <p class="feature-card__desc">[FEAT_3_DESC]</p>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="feature-card" role="listitem">
+        <div class="feature-card__icon" aria-hidden="true">
+          <!-- Exemplo: ícone de users -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3 class="feature-card__title">[FEAT_4_TITULO]</h3>
+        <p class="feature-card__desc">[FEAT_4_DESC]</p>
+      </article>
+
+      <!-- Card 5 (opcional — remova se não usar) -->
+      <article class="feature-card" role="listitem">
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3 class="feature-card__title">[FEAT_5_TITULO]</h3>
+        <p class="feature-card__desc">[FEAT_5_DESC]</p>
+      </article>
+
+      <!-- Card 6 (opcional — remova se não usar) -->
+      <article class="feature-card" role="listitem">
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <h3 class="feature-card__title">[FEAT_6_TITULO]</h3>
+        <p class="feature-card__desc">[FEAT_6_DESC]</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .features__header {
+    margin-bottom: var(--space-12);
+  }
+
+  .features__header h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  .features__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-6);
+  }
+
+  .feature-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+
+  .feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .feature-card__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-5);
+    flex-shrink: 0;
+  }
+
+  .feature-card__title {
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+    line-height: var(--leading-snug);
+  }
+
+  .feature-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-normal);
+  }
+</style>

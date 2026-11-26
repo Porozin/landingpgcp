@@ -1,0 +1,33 @@
+/* =============================================
+   ESTILO DO PROJETO — Rift Studios (portfólio)
+   
+   Importa o sistema base e define tokens
+   específicos deste projeto.
+   ============================================= */
+
+/* --- Tokens do projeto --- */
+:root {
+  /* Paleta: azul profundo + verde neon */
+  --color-primary:        #6366f1;   /* índigo */
+  --color-primary-dark:   #4f46e5;
+  --color-primary-light:  #eef2ff;
+
+  --color-accent:         #10b981;   /* esmeralda */
+  --color-accent-dark:    #059669;
+
+  --color-bg:             #ffffff;
+  --color-surface:        #f8fafc;
+  --color-surface-dark:   #0f172a;
+
+  --color-text:           #0f172a;
+  --color-text-muted:     #64748b;
+  --color-text-on-dark:   #f1f5f9;
+
+  --color-border:         #e2e8f0;
+
+  /* Tipografia */
+  --font-heading: 'Sora', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  /* Outros tokens herdados de tokens.css */
+}

@@ -1,0 +1,120 @@
+/* =============================================
+   TYPOGRAPHY — Rift Studios Base
+   ============================================= */
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: var(--leading-normal);
+}
+
+/* --- Headings --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: var(--leading-tight);
+  font-weight: var(--font-bold);
+  color: var(--color-text);
+}
+
+h1 { font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl)); }
+h2 { font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl)); }
+h3 { font-size: clamp(var(--text-xl),  3vw, var(--text-2xl)); }
+h4 { font-size: var(--text-xl); }
+h5 { font-size: var(--text-lg); }
+h6 { font-size: var(--text-base); }
+
+/* --- Parágrafo --- */
+p {
+  line-height: var(--leading-normal);
+  color: var(--color-text-muted);
+}
+
+p + p {
+  margin-top: var(--space-4);
+}
+
+/* --- Lead (parágrafo de destaque no hero) --- */
+.lead {
+  font-size: clamp(var(--text-lg), 2vw, var(--text-xl));
+  color: var(--color-text-muted);
+  line-height: var(--leading-snug);
+}
+
+/* --- Texto de destaque cromático (palavra-chave colorida) --- */
+.highlight {
+  color: var(--color-accent);
+}
+
+.highlight-primary {
+  color: var(--color-primary);
+}
+
+/* --- Label de seção (eyebrow) --- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-4);
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+/* --- Em seções escuras --- */
+.section--dark h1,
+.section--dark h2,
+.section--dark h3,
+.section--dark h4 {
+  color: var(--color-text-on-dark);
+}
+
+.section--dark p,
+.section--dark .lead {
+  color: rgba(241, 245, 249, 0.75);
+}
+
+.section--dark .eyebrow {
+  color: var(--color-accent);
+}
+
+.section--dark .eyebrow::before {
+  background-color: var(--color-accent);
+}
+
+/* --- Links inline --- */
+a:not([class]) {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:not([class]):hover {
+  color: var(--color-primary-dark);
+}
+
+/* --- Strong e em --- */
+strong {
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+}
+
+/* --- Small text --- */
+.text-sm    { font-size: var(--text-sm); }
+.text-xs    { font-size: var(--text-xs); }
+.text-muted { color: var(--color-text-muted); }

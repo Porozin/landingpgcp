@@ -1,0 +1,183 @@
+<!-- =============================================
+   FAQ — accordion de perguntas frequentes
+   
+   COMO PERSONALIZAR:
+   - [EYEBROW]      → label da seção
+   - [TITULO]       → headline
+   - [FAQ_N_Q]      → pergunta N
+   - [FAQ_N_A]      → resposta N (HTML permitido: <strong>, <a>)
+   
+   Para adicionar mais perguntas: copie um .faq-item completo.
+   Para remover: exclua o .faq-item completo.
+   O JS em _js/faq-accordion.js controla o comportamento.
+   ============================================= -->
+
+<section class="faq section section--surface" id="perguntas" aria-labelledby="faq-title">
+  <div class="container container--narrow">
+
+    <div class="faq__header text-center">
+      <span class="eyebrow">[EYEBROW]</span>
+      <h2 id="faq-title">[TITULO]</h2>
+    </div>
+
+    <div class="faq__list" role="list">
+
+      <!-- Item 1 -->
+      <div class="faq-item" role="listitem">
+        <button
+          class="faq-item__trigger"
+          aria-expanded="false"
+          aria-controls="faq-answer-1"
+          id="faq-trigger-1"
+          type="button"
+        >
+          <span>[FAQ_1_Q]</span>
+          <span class="faq-item__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </span>
+        </button>
+        <div
+          class="faq-item__answer"
+          id="faq-answer-1"
+          role="region"
+          aria-labelledby="faq-trigger-1"
+          hidden
+        >
+          <p>[FAQ_1_A]</p>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="faq-item" role="listitem">
+        <button class="faq-item__trigger" aria-expanded="false" aria-controls="faq-answer-2" id="faq-trigger-2" type="button">
+          <span>[FAQ_2_Q]</span>
+          <span class="faq-item__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </button>
+        <div class="faq-item__answer" id="faq-answer-2" role="region" aria-labelledby="faq-trigger-2" hidden>
+          <p>[FAQ_2_A]</p>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="faq-item" role="listitem">
+        <button class="faq-item__trigger" aria-expanded="false" aria-controls="faq-answer-3" id="faq-trigger-3" type="button">
+          <span>[FAQ_3_Q]</span>
+          <span class="faq-item__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </button>
+        <div class="faq-item__answer" id="faq-answer-3" role="region" aria-labelledby="faq-trigger-3" hidden>
+          <p>[FAQ_3_A]</p>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="faq-item" role="listitem">
+        <button class="faq-item__trigger" aria-expanded="false" aria-controls="faq-answer-4" id="faq-trigger-4" type="button">
+          <span>[FAQ_4_Q]</span>
+          <span class="faq-item__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </button>
+        <div class="faq-item__answer" id="faq-answer-4" role="region" aria-labelledby="faq-trigger-4" hidden>
+          <p>[FAQ_4_A]</p>
+        </div>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="faq-item" role="listitem">
+        <button class="faq-item__trigger" aria-expanded="false" aria-controls="faq-answer-5" id="faq-trigger-5" type="button">
+          <span>[FAQ_5_Q]</span>
+          <span class="faq-item__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </button>
+        <div class="faq-item__answer" id="faq-answer-5" role="region" aria-labelledby="faq-trigger-5" hidden>
+          <p>[FAQ_5_A]</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__header {
+    margin-bottom: var(--space-10);
+  }
+
+  .faq__header h2 {
+    margin-top: var(--space-3);
+  }
+
+  .faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
+  .faq-item__trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+    padding: var(--space-5) var(--space-6);
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+  }
+
+  .faq-item__trigger:hover {
+    background-color: var(--color-surface);
+  }
+
+  .faq-item__trigger:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: -3px;
+  }
+
+  .faq-item__icon {
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+    transition: transform var(--transition-base);
+  }
+
+  .faq-item__trigger[aria-expanded="true"] .faq-item__icon {
+    transform: rotate(180deg);
+    color: var(--color-primary);
+  }
+
+  .faq-item__answer {
+    padding: 0 var(--space-6) var(--space-5);
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    line-height: var(--leading-normal);
+  }
+
+  .faq-item__answer p + p {
+    margin-top: var(--space-3);
+  }
+</style>

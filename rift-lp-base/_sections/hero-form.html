@@ -1,0 +1,200 @@
+<!-- =============================================
+   HERO FORM — headline à esquerda + formulário à direita
+   Inspirado em: Vanderle.IA, Yesymart
+   
+   COMO PERSONALIZAR:
+   - [EYEBROW]       → label acima do título
+   - [TITULO]        → headline em caixa alta ou bold pesado
+   - [DESTAQUE]      → palavra colorida
+   - [SUBTITULO]     → suporte à headline
+   - [CHECK_1..3]    → 3 micro-benefícios abaixo do subtítulo
+   - [FORM_TITLE]    → título do card do formulário
+   - [FORM_SUB]      → subtítulo do card
+   - [CAMPO_1_LBL]   → label do campo 1
+   - [CAMPO_1_PH]    → placeholder do campo 1
+   - [CAMPO_2_LBL]   → label do campo 2
+   - [CAMPO_2_PH]    → placeholder do campo 2
+   - [CTA_FORM]      → texto do botão do formulário
+   - [WA_NUMBER]     → número WhatsApp para o botão
+   - [FORM_DISC]     → disclaimer abaixo do botão
+   - [BG_COLOR]      → cor de fundo da seção (ex: #0f172a)
+   
+   FORMULÁRIO: configurado para Web3Forms (gratuito, 250/mês)
+   Substitua [WEB3FORMS_KEY] pela sua chave em web3forms.com
+   ============================================= -->
+
+<section class="hero-form nav-offset" id="inicio" style="background-color: [BG_COLOR];">
+  <div class="container">
+    <div class="hero-form__inner">
+
+      <!-- Texto esquerda -->
+      <div class="hero-form__content">
+        <span class="eyebrow">[EYEBROW]</span>
+
+        <h1 class="hero-form__title">
+          [TITULO]
+          <span class="highlight">[DESTAQUE]</span>
+        </h1>
+
+        <p class="lead hero-form__sub">
+          [SUBTITULO]
+        </p>
+
+        <div class="hero-form__checks">
+          <span class="hero-form__check">✓ [CHECK_1]</span>
+          <span class="hero-form__check">✓ [CHECK_2]</span>
+          <span class="hero-form__check">✓ [CHECK_3]</span>
+        </div>
+      </div>
+
+      <!-- Card formulário direita -->
+      <div class="form-card hero-form__card" id="contato">
+        <h2 class="form-card__title">[FORM_TITLE]</h2>
+        <p class="form-card__subtitle">[FORM_SUB]</p>
+
+        <!-- Estado: formulário -->
+        <form
+          class="form"
+          id="hero-form"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          novalidate
+        >
+          <!-- Chave Web3Forms — substitua pelo valor real -->
+          <input type="hidden" name="access_key" value="[WEB3FORMS_KEY]">
+          <input type="hidden" name="subject" value="Novo contato via site">
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off">
+
+          <div class="form__group">
+            <label class="form__label" for="nome">[CAMPO_1_LBL]</label>
+            <input
+              class="form__input"
+              type="text"
+              id="nome"
+              name="nome"
+              placeholder="[CAMPO_1_PH]"
+              required
+              autocomplete="name"
+            >
+          </div>
+
+          <div class="form__group">
+            <label class="form__label" for="whatsapp">[CAMPO_2_LBL]</label>
+            <input
+              class="form__input"
+              type="tel"
+              id="whatsapp"
+              name="whatsapp"
+              placeholder="[CAMPO_2_PH]"
+              required
+              autocomplete="tel"
+              inputmode="tel"
+            >
+          </div>
+
+          <!-- Campo adicional 3 (opcional — remova se não usar) -->
+          <!--
+          <div class="form__group">
+            <label class="form__label" for="campo3">[CAMPO_3_LBL]</label>
+            <input class="form__input" type="text" id="campo3" name="campo3" placeholder="[CAMPO_3_PH]">
+          </div>
+          -->
+
+          <!-- Select adicional (opcional) -->
+          <!--
+          <div class="form__group">
+            <label class="form__label" for="opcao">[SELECT_LBL]</label>
+            <select class="form__select" id="opcao" name="opcao">
+              <option value="">Selecione...</option>
+              <option value="op1">[OPCAO_1]</option>
+              <option value="op2">[OPCAO_2]</option>
+            </select>
+          </div>
+          -->
+
+          <button type="submit" class="btn btn--whatsapp btn--full btn--lg" id="form-submit-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L0 24l6.303-1.521A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.044-1.396l-.361-.214-3.741.903.953-3.636-.235-.374A9.818 9.818 0 1112 21.818z"/>
+            </svg>
+            [CTA_FORM]
+          </button>
+
+          <p class="form-card__disclaimer">[FORM_DISC]</p>
+        </form>
+
+        <!-- Estado: sucesso -->
+        <div class="form__success" id="form-success" role="status" aria-live="polite">
+          <div class="form__success__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <strong>Recebemos sua mensagem!</strong>
+          <p class="text-sm">Em breve entraremos em contato pelo WhatsApp.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-form {
+    padding-block: clamp(3.5rem, 9vw, 6.5rem);
+    color: var(--color-text-on-dark);
+  }
+
+  .hero-form__inner {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .hero-form .eyebrow {
+    color: var(--color-accent);
+  }
+
+  .hero-form .eyebrow::before {
+    background-color: var(--color-accent);
+  }
+
+  .hero-form__title {
+    color: var(--color-text-on-dark);
+    font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-form__sub {
+    color: rgba(241, 245, 249, 0.75);
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-form__checks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .hero-form__check {
+    font-size: var(--text-sm);
+    color: rgba(241, 245, 249, 0.75);
+    font-weight: var(--font-medium);
+  }
+
+  .hero-form__card {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-form__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-form__card {
+      max-width: 100%;
+    }
+  }
+</style>

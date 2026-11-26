@@ -1,0 +1,171 @@
+<!-- =============================================
+   DEPOIMENTOS — grid de cards
+   
+   COMO PERSONALIZAR:
+   - [EYEBROW]       → label da seção
+   - [TITULO]        → headline
+   - [DEP_N_TEXTO]   → texto do depoimento
+   - [DEP_N_NOME]    → nome do cliente
+   - [DEP_N_CARGO]   → cargo / empresa
+   - [DEP_N_FOTO]    → caminho da foto (ou remova o <img>)
+   - [DEP_N_STARS]   → número de estrelas (1-5, preencha os SVGs)
+   
+   NOTA: Mínimo 3 depoimentos. Máximo 6 (adicione/remova cards).
+   Sempre use nome completo e cargo real — nunca genérico.
+   ============================================= -->
+
+<section class="testimonials section" id="depoimentos" aria-labelledby="testimonials-title">
+  <div class="container">
+
+    <div class="testimonials__header text-center">
+      <span class="eyebrow">[EYEBROW]</span>
+      <h2 id="testimonials-title">[TITULO]</h2>
+    </div>
+
+    <div class="testimonials__grid" role="list">
+
+      <!-- Depoimento 1 -->
+      <article class="testimonial-card" role="listitem">
+        <div class="testimonial-card__stars" aria-label="5 estrelas">
+          <!-- 5 estrelas preenchidas -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote>
+          <p class="testimonial-card__text">"[DEP_1_TEXTO]"</p>
+        </blockquote>
+        <footer class="testimonial-card__author">
+          <img
+            src="[DEP_1_FOTO]"
+            alt="Foto de [DEP_1_NOME]"
+            class="testimonial-card__avatar"
+            loading="lazy"
+            width="44"
+            height="44"
+          >
+          <div>
+            <strong class="testimonial-card__name">[DEP_1_NOME]</strong>
+            <span class="testimonial-card__role">[DEP_1_CARGO]</span>
+          </div>
+        </footer>
+      </article>
+
+      <!-- Depoimento 2 -->
+      <article class="testimonial-card" role="listitem">
+        <div class="testimonial-card__stars" aria-label="5 estrelas">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote>
+          <p class="testimonial-card__text">"[DEP_2_TEXTO]"</p>
+        </blockquote>
+        <footer class="testimonial-card__author">
+          <img src="[DEP_2_FOTO]" alt="Foto de [DEP_2_NOME]" class="testimonial-card__avatar" loading="lazy" width="44" height="44">
+          <div>
+            <strong class="testimonial-card__name">[DEP_2_NOME]</strong>
+            <span class="testimonial-card__role">[DEP_2_CARGO]</span>
+          </div>
+        </footer>
+      </article>
+
+      <!-- Depoimento 3 -->
+      <article class="testimonial-card" role="listitem">
+        <div class="testimonial-card__stars" aria-label="5 estrelas">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote>
+          <p class="testimonial-card__text">"[DEP_3_TEXTO]"</p>
+        </blockquote>
+        <footer class="testimonial-card__author">
+          <img src="[DEP_3_FOTO]" alt="Foto de [DEP_3_NOME]" class="testimonial-card__avatar" loading="lazy" width="44" height="44">
+          <div>
+            <strong class="testimonial-card__name">[DEP_3_NOME]</strong>
+            <span class="testimonial-card__role">[DEP_3_CARGO]</span>
+          </div>
+        </footer>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials__header {
+    margin-bottom: var(--space-12);
+  }
+
+  .testimonials__header h2 {
+    margin-top: var(--space-3);
+  }
+
+  .testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .testimonial-card {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6) var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .testimonial-card__stars {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .testimonial-card__text {
+    font-size: var(--text-base);
+    color: var(--color-text);
+    line-height: var(--leading-normal);
+    flex: 1;
+  }
+
+  .testimonial-card__author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .testimonial-card__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    flex-shrink: 0;
+    background-color: var(--color-surface);
+  }
+
+  .testimonial-card__name {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+  }
+
+  .testimonial-card__role {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+</style>

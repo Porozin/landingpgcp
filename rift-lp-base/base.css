@@ -1,0 +1,19 @@
+/*
+  RIFT STUDIOS — BASE BUNDLE
+  Importe este único arquivo em cada projeto.
+
+  Em produção (deploy separado por cliente), copie todos os
+  arquivos de _base/ junto com o index.html, ou use este
+  bundle como ponto de entrada com um bundler simples.
+
+  Ordem importa: reset → tokens → tipografia → utilities → componentes
+*/
+
+@import './_base/reset.css';
+@import './_base/tokens.css';
+@import './_base/typography.css';
+@import './_base/utilities.css';
+@import './_base/components/btn.css';
+@import './_base/components/nav.css';
+@import './_base/components/form.css';
+@import './_base/components/whatsapp-float.css';

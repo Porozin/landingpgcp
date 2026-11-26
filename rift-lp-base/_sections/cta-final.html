@@ -1,0 +1,116 @@
+<!-- =============================================
+   CTA FINAL — fechamento da página
+   
+   COMO PERSONALIZAR:
+   - [CTA_TITULO]   → headline de fechamento
+   - [CTA_SUB]      → 1-2 frases de suporte
+   - [CTA_BOTAO]    → texto do botão principal
+   - [WA_NUMBER]    → número WhatsApp
+   - [CTA_MICRO]    → micro-copy de redução de risco
+                      (ex: "Sem compromisso. Resposta rápida.")
+   - [FOOTER_NOME]  → nome da empresa
+   - [FOOTER_ANO]   → ano atual
+   - [FOOTER_LINKS] → links do rodapé (opcional)
+   ============================================= -->
+
+<section class="cta-final section section--dark" id="cta-final" aria-labelledby="cta-final-title">
+  <div class="container container--narrow text-center">
+
+    <h2 class="cta-final__title" id="cta-final-title">
+      [CTA_TITULO]
+    </h2>
+
+    <p class="lead cta-final__sub">
+      [CTA_SUB]
+    </p>
+
+    <a
+      href="https://wa.me/[WA_NUMBER]"
+      class="btn btn--whatsapp btn--xl btn--pill"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="[CTA_BOTAO] via WhatsApp"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L0 24l6.303-1.521A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.044-1.396l-.361-.214-3.741.903.953-3.636-.235-.374A9.818 9.818 0 1112 21.818z"/>
+      </svg>
+      [CTA_BOTAO]
+    </a>
+
+    <p class="cta-final__micro">[CTA_MICRO]</p>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="site-footer__inner">
+      <span class="site-footer__copy">
+        © [FOOTER_ANO] [FOOTER_NOME]. Todos os direitos reservados.
+      </span>
+      <!-- Links opcionais: Política de Privacidade, Termos -->
+      <nav class="site-footer__nav" aria-label="Links do rodapé">
+        <!-- <a href="/privacidade">Política de Privacidade</a> -->
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* CTA Final */
+  .cta-final__title {
+    color: var(--color-text-on-dark);
+    margin-bottom: var(--space-5);
+    font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl));
+  }
+
+  .cta-final__sub {
+    color: rgba(241, 245, 249, 0.75);
+    margin-bottom: var(--space-10);
+    max-width: 52ch;
+    margin-inline: auto;
+  }
+
+  .cta-final__micro {
+    font-size: var(--text-sm);
+    color: rgba(241, 245, 249, 0.5);
+    margin-top: var(--space-4);
+  }
+
+  /* Footer */
+  .site-footer {
+    background-color: var(--color-surface-dark);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-block: var(--space-6);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  .site-footer__copy {
+    font-size: var(--text-sm);
+    color: rgba(241, 245, 249, 0.4);
+  }
+
+  .site-footer__nav {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  .site-footer__nav a {
+    font-size: var(--text-sm);
+    color: rgba(241, 245, 249, 0.4);
+    transition: color var(--transition-fast);
+  }
+
+  .site-footer__nav a:hover {
+    color: rgba(241, 245, 249, 0.8);
+  }
+</style>

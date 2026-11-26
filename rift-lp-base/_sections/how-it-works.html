@@ -1,0 +1,143 @@
+<!-- =============================================
+   COMO FUNCIONA — passo a passo numerado
+   
+   COMO PERSONALIZAR:
+   - [EYEBROW]      → label da seção
+   - [TITULO]       → headline da seção
+   - [STEP_N_TITULO]→ título de cada passo
+   - [STEP_N_DESC]  → descrição do passo (1-2 frases)
+   - [CTA_TEXT]     → texto do CTA ao final
+   - [WA_NUMBER]    → número WhatsApp
+   ============================================= -->
+
+<section class="how-it-works section section--surface" id="como-funciona" aria-labelledby="hiw-title">
+  <div class="container">
+
+    <div class="how-it-works__header text-center">
+      <span class="eyebrow">[EYEBROW]</span>
+      <h2 id="hiw-title">[TITULO]</h2>
+    </div>
+
+    <ol class="hiw-steps" aria-label="Passos">
+
+      <li class="hiw-step">
+        <div class="hiw-step__number" aria-hidden="true">01</div>
+        <div class="hiw-step__body">
+          <h3 class="hiw-step__title">[STEP_1_TITULO]</h3>
+          <p class="hiw-step__desc">[STEP_1_DESC]</p>
+        </div>
+      </li>
+
+      <li class="hiw-step">
+        <div class="hiw-step__number" aria-hidden="true">02</div>
+        <div class="hiw-step__body">
+          <h3 class="hiw-step__title">[STEP_2_TITULO]</h3>
+          <p class="hiw-step__desc">[STEP_2_DESC]</p>
+        </div>
+      </li>
+
+      <li class="hiw-step">
+        <div class="hiw-step__number" aria-hidden="true">03</div>
+        <div class="hiw-step__body">
+          <h3 class="hiw-step__title">[STEP_3_TITULO]</h3>
+          <p class="hiw-step__desc">[STEP_3_DESC]</p>
+        </div>
+      </li>
+
+      <li class="hiw-step">
+        <div class="hiw-step__number" aria-hidden="true">04</div>
+        <div class="hiw-step__body">
+          <h3 class="hiw-step__title">[STEP_4_TITULO]</h3>
+          <p class="hiw-step__desc">[STEP_4_DESC]</p>
+        </div>
+      </li>
+
+    </ol>
+
+    <div class="text-center" style="margin-top: var(--space-12);">
+      <a
+        href="https://wa.me/[WA_NUMBER]"
+        class="btn btn--primary btn--lg btn--pill"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        [CTA_TEXT]
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .how-it-works__header {
+    margin-bottom: var(--space-12);
+  }
+
+  .how-it-works__header h2 {
+    margin-top: var(--space-3);
+  }
+
+  .hiw-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-8);
+    counter-reset: none;
+    position: relative;
+  }
+
+  /* Linha conectora (desktop) */
+  @media (min-width: 769px) {
+    .hiw-steps::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: 48px;
+      right: 48px;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        var(--color-primary) 0%,
+        var(--color-border) 100%
+      );
+      z-index: 0;
+    }
+  }
+
+  .hiw-step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    position: relative;
+    z-index: 1;
+  }
+
+  .hiw-step__number {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--font-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 6px var(--color-surface);
+  }
+
+  .hiw-step__title {
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+
+  .hiw-step__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-normal);
+  }
+</style>

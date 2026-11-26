@@ -1,0 +1,191 @@
+<!-- =============================================
+   SOCIAL PROOF — logos + estatísticas + 1 depoimento
+   Posicionamento: logo abaixo do hero
+   
+   COMO PERSONALIZAR:
+   - [STAT_1_VAL..3] → valores numéricos (ex: "+500", "4.9★")
+   - [STAT_1_LBL..3] → labels das estatísticas
+   - [LOGO_1..4]     → caminhos das logos dos clientes
+   - [LOGO_ALT_1..4] → textos alternativos das logos
+   - [DEPO_TEXTO]    → texto do depoimento principal
+   - [DEPO_NOME]     → nome do cliente
+   - [DEPO_CARGO]    → cargo / empresa do cliente
+   - [DEPO_FOTO]     → caminho da foto (ou remova o <img>)
+   ============================================= -->
+
+<section class="social-proof section section--surface" id="clientes" aria-label="Prova social">
+  <div class="container">
+
+    <!-- Estatísticas -->
+    <div class="social-proof__stats" role="list">
+      <div class="social-proof__stat" role="listitem">
+        <span class="social-proof__stat-value">[STAT_1_VAL]</span>
+        <span class="social-proof__stat-label">[STAT_1_LBL]</span>
+      </div>
+      <div class="social-proof__divider" aria-hidden="true"></div>
+      <div class="social-proof__stat" role="listitem">
+        <span class="social-proof__stat-value">[STAT_2_VAL]</span>
+        <span class="social-proof__stat-label">[STAT_2_LBL]</span>
+      </div>
+      <div class="social-proof__divider" aria-hidden="true"></div>
+      <div class="social-proof__stat" role="listitem">
+        <span class="social-proof__stat-value">[STAT_3_VAL]</span>
+        <span class="social-proof__stat-label">[STAT_3_LBL]</span>
+      </div>
+    </div>
+
+    <!-- Logos de clientes (opcional — remova se não tiver) -->
+    <div class="social-proof__logos" aria-label="Clientes atendidos">
+      <img src="[LOGO_1]" alt="[LOGO_ALT_1]" height="40" loading="lazy">
+      <img src="[LOGO_2]" alt="[LOGO_ALT_2]" height="40" loading="lazy">
+      <img src="[LOGO_3]" alt="[LOGO_ALT_3]" height="40" loading="lazy">
+      <img src="[LOGO_4]" alt="[LOGO_ALT_4]" height="40" loading="lazy">
+    </div>
+
+    <!-- Depoimento destaque -->
+    <figure class="social-proof__quote" aria-label="Depoimento em destaque">
+      <svg class="social-proof__quote-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <text x="0" y="40" font-size="60" fill="var(--color-primary)" opacity="0.15">"</text>
+      </svg>
+      <blockquote>
+        <p class="social-proof__quote-text">[DEPO_TEXTO]</p>
+      </blockquote>
+      <figcaption class="social-proof__quote-author">
+        <!-- Remova o <img> se não tiver foto -->
+        <img
+          src="[DEPO_FOTO]"
+          alt="Foto de [DEPO_NOME]"
+          class="social-proof__avatar"
+          loading="lazy"
+          width="48"
+          height="48"
+        >
+        <div>
+          <strong class="social-proof__author-name">[DEPO_NOME]</strong>
+          <span class="social-proof__author-role">[DEPO_CARGO]</span>
+        </div>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<style>
+  /* Stats */
+  .social-proof__stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin-bottom: var(--space-12);
+  }
+
+  .social-proof__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .social-proof__stat-value {
+    font-family: var(--font-heading);
+    font-size: var(--text-3xl);
+    font-weight: var(--font-black);
+    color: var(--color-text);
+    line-height: 1;
+  }
+
+  .social-proof__stat-label {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-top: var(--space-1);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .social-proof__divider {
+    width: 1px;
+    height: 48px;
+    background-color: var(--color-border);
+  }
+
+  @media (max-width: 480px) {
+    .social-proof__divider { display: none; }
+    .social-proof__stats   { gap: var(--space-6); }
+  }
+
+  /* Logos */
+  .social-proof__logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin-bottom: var(--space-12);
+    opacity: 0.6;
+    filter: grayscale(1);
+    transition: opacity var(--transition-base);
+  }
+
+  .social-proof__logos:hover {
+    opacity: 0.8;
+  }
+
+  .social-proof__logos img {
+    max-height: 40px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* Depoimento */
+  .social-proof__quote {
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+    position: relative;
+  }
+
+  .social-proof__quote-mark {
+    width: 60px;
+    height: 48px;
+    margin-inline: auto;
+    margin-bottom: var(--space-2);
+  }
+
+  .social-proof__quote-text {
+    font-size: clamp(var(--text-lg), 2.5vw, var(--text-xl));
+    color: var(--color-text);
+    font-style: italic;
+    line-height: var(--leading-snug);
+    margin-bottom: var(--space-6);
+  }
+
+  .social-proof__quote-author {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
+  .social-proof__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .social-proof__author-name {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+  }
+
+  .social-proof__author-role {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,140 @@
+<!-- =============================================
+   HERO SPLIT — texto esquerda + imagem direita
+   Inspirado em: D+Ceno, páginas de serviço
+   
+   COMO PERSONALIZAR:
+   - [EYEBROW]      → label acima do título (ex: "FABRICAÇÃO PRÓPRIA")
+   - [TITULO]       → headline principal
+   - [DESTAQUE]     → palavra(s) coloridas no título
+   - [SUBTITULO]    → subheadline / mecanismo
+   - [CTA_PRIMARIO] → texto do botão principal
+   - [WA_NUMBER]    → número WhatsApp (somente dígitos: 5511999999999)
+   - [CTA_SEC]      → texto do botão secundário
+   - [CTA_SEC_LINK] → âncora do botão secundário (#secao)
+   - [STAT_1_VAL]   → valor da estatística 1 (ex: "Fábrica própria")
+   - [STAT_1_LBL]   → label da estatística 1 (ex: "SEM TERCEIRIZAR")
+   - [STAT_2_VAL]   → valor da estatística 2
+   - [STAT_2_LBL]   → label da estatística 2
+   - [STAT_3_VAL]   → valor da estatística 3
+   - [STAT_3_LBL]   → label da estatística 3
+   - [IMG_SRC]      → caminho da imagem principal
+   - [IMG_ALT]      → texto alternativo da imagem
+   ============================================= -->
+
+<section class="hero-split section nav-offset" id="inicio">
+  <div class="container">
+    <div class="split">
+
+      <!-- Coluna de texto -->
+      <div class="hero-split__content">
+        <span class="eyebrow">[EYEBROW]</span>
+
+        <h1 class="hero-split__title">
+          [TITULO] <span class="highlight">[DESTAQUE]</span>.
+        </h1>
+
+        <p class="lead hero-split__sub">
+          [SUBTITULO]
+        </p>
+
+        <div class="btn-group">
+          <a
+            href="https://wa.me/[WA_NUMBER]"
+            class="btn btn--whatsapp btn--lg"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Falar pelo WhatsApp"
+          >
+            <!-- Ícone WhatsApp inline -->
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L0 24l6.303-1.521A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.044-1.396l-.361-.214-3.741.903.953-3.636-.235-.374A9.818 9.818 0 1112 21.818z"/>
+            </svg>
+            [CTA_PRIMARIO]
+          </a>
+
+          <a href="[CTA_SEC_LINK]" class="btn btn--outline btn--lg">
+            [CTA_SEC]
+          </a>
+        </div>
+
+        <!-- Trust bar abaixo dos botões -->
+        <div class="trust-bar hero-split__trust" aria-label="Destaques">
+          <div class="trust-stat">
+            <span class="trust-stat__value">[STAT_1_VAL]</span>
+            <span class="trust-stat__label">[STAT_1_LBL]</span>
+          </div>
+          <div class="trust-stat">
+            <span class="trust-stat__value">[STAT_2_VAL]</span>
+            <span class="trust-stat__label">[STAT_2_LBL]</span>
+          </div>
+          <div class="trust-stat">
+            <span class="trust-stat__value">[STAT_3_VAL]</span>
+            <span class="trust-stat__label">[STAT_3_LBL]</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna da imagem -->
+      <div class="hero-split__media">
+        <img
+          src="[IMG_SRC]"
+          alt="[IMG_ALT]"
+          class="hero-split__img"
+          loading="eager"
+          width="600"
+          height="500"
+        />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-split {
+    padding-block: clamp(4rem, 10vw, 7rem);
+  }
+
+  .hero-split__title {
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-split__sub {
+    margin-bottom: var(--space-8);
+    max-width: 52ch;
+  }
+
+  .hero-split__trust {
+    margin-top: var(--space-10);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .hero-split__media {
+    position: relative;
+  }
+
+  .hero-split__img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-xl);
+    object-fit: cover;
+    max-height: 540px;
+    box-shadow: var(--shadow-xl);
+  }
+
+  @media (max-width: 768px) {
+    .hero-split__sub {
+      max-width: 100%;
+    }
+
+    .hero-split__media {
+      order: -1;
+    }
+
+    .hero-split__img {
+      max-height: 320px;
+    }
+  }
+</style>

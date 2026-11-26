@@ -1,0 +1,75 @@
+/* =============================================
+   WHATSAPP FLOAT — Rift Studios Base
+   Botão flutuante fixo no canto inferior direito
+   ============================================= */
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: var(--z-raised);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  background-color: var(--color-whatsapp);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+
+  padding: 0.75rem 1.25rem 0.75rem 1rem;
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
+
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    background-color var(--transition-fast);
+}
+
+.whatsapp-float:hover {
+  background-color: var(--color-whatsapp-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.5);
+}
+
+.whatsapp-float:active {
+  transform: translateY(0);
+}
+
+.whatsapp-float svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* Versão só com ícone (mobile) */
+@media (max-width: 480px) {
+  .whatsapp-float {
+    padding: 0.9rem;
+    border-radius: var(--radius-full);
+  }
+
+  .whatsapp-float__label {
+    display: none;
+  }
+}
+
+/* Animação de entrada */
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.whatsapp-float {
+  animation: float-in 0.5s ease 1s both;
+}
