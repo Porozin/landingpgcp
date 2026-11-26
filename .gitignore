@@ -1,0 +1,21 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs e temporários
+*.log
+/tmp/
+
+# Não versionar bundles (são gerados pelo script)
+# projects/*/bundle.css
+# projects/*/bundle.js
+
+# Não versionar o index gerado pelo aplicar.sh
+# (o index.html é o resultado final — SIM versionar)
