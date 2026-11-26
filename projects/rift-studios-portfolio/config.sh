@@ -10,7 +10,7 @@
 #   classico  → layout limpo em duas colunas, profissional
 #   bold      → hero full-screen tipo agência, impacto visual
 # ----------------------------------------------------
-ESTILO="classico"
+ESTILO="premium"
 
 # ----------------------------------------------------
 # INFORMAÇÕES DO NEGÓCIO
