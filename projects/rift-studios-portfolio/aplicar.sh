@@ -50,7 +50,20 @@ fi
 NOME_EMPRESA_LOWER=$(echo "$NOME_EMPRESA" | tr '[:upper:]' '[:lower:]' | sed 's/ /-/g' | sed 's/[^a-z0-9-]//g')
 FONTE_TITULO_CLEAN=$(echo "$FONTE_TITULO" | sed 's/+/ /g')
 FONTE_CORPO_CLEAN=$(echo "$FONTE_CORPO"  | sed 's/+/ /g')
+COR_PRIMARIA_ENC=$(printf '%s' "$COR_PRIMARIA" | sed 's/#/%23/g')
+SITE_URL="${SITE_URL:-}"
 ANO=$(date +%Y)
+
+# --- Validações (avisos, não bloqueiam o preview local) ---
+if ! [[ "$WHATSAPP" =~ ^[0-9]{10,15}$ ]] || [ "$WHATSAPP" = "5500000000000" ]; then
+  echo "⚠️   WHATSAPP inválido ou ainda é o placeholder: '$WHATSAPP'"
+  echo "      Edite config.sh (somente números, com DDI) antes de publicar."
+  echo ""
+fi
+if [ -z "$SITE_URL" ]; then
+  echo "⚠️   SITE_URL vazio em config.sh — canonical/Open Graph ficarão incompletos."
+  echo ""
+fi
 
 # --- Função de substituição ---
 apply_var() {
@@ -63,10 +76,12 @@ apply_var() {
 
 # --- Copia template para saída ---
 cp "$TEMPLATE" "$OUT"
+sed -i "1a <!-- Gerado por aplicar.sh em $(date +%Y-%m-%d) — edite config.sh, não este arquivo. -->" "$OUT"
 
 # --- Aplica todas as variáveis ---
 apply_var "$OUT" "META_TITULO"          "$META_TITULO"
 apply_var "$OUT" "META_DESC"            "$META_DESC"
+apply_var "$OUT" "SITE_URL"             "$SITE_URL"
 apply_var "$OUT" "NOME_EMPRESA"         "$NOME_EMPRESA"
 apply_var "$OUT" "NOME_EMPRESA_LOWER"   "$NOME_EMPRESA_LOWER"
 apply_var "$OUT" "SLOGAN"               "$SLOGAN"
@@ -74,6 +89,7 @@ apply_var "$OUT" "DESCRICAO"            "$DESCRICAO"
 apply_var "$OUT" "WHATSAPP"             "$WHATSAPP"
 apply_var "$OUT" "EMAIL"                "$EMAIL"
 apply_var "$OUT" "COR_PRIMARIA"         "$COR_PRIMARIA"
+apply_var "$OUT" "COR_PRIMARIA_ENC"     "$COR_PRIMARIA_ENC"
 apply_var "$OUT" "COR_DESTAQUE"         "$COR_DESTAQUE"
 apply_var "$OUT" "COR_FUNDO"            "$COR_FUNDO"
 apply_var "$OUT" "COR_TEXTO"            "$COR_TEXTO"
@@ -84,7 +100,6 @@ apply_var "$OUT" "FONTE_CORPO_CLEAN"    "$FONTE_CORPO_CLEAN"
 apply_var "$OUT" "HERO_BADGE"           "$HERO_BADGE"
 apply_var "$OUT" "HERO_TITULO_1"        "$HERO_TITULO_1"
 apply_var "$OUT" "HERO_TITULO_2"        "$HERO_TITULO_2"
-apply_var "$OUT" "HERO_DESTAQUE"        "$HERO_DESTAQUE"
 apply_var "$OUT" "CTA_PRINCIPAL"        "$CTA_PRINCIPAL"
 apply_var "$OUT" "CTA_SECUNDARIO"       "$CTA_SECUNDARIO"
 apply_var "$OUT" "STAT_1_VAL"           "$STAT_1_VAL"

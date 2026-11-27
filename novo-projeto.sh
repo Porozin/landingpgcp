@@ -47,7 +47,13 @@ echo ""
 read -rp "  Nome da empresa/negócio: "          NOME_EMPRESA
 read -rp "  Slogan em uma frase: "              SLOGAN
 read -rp "  Descrição curta (para o hero): "    DESCRICAO
-read -rp "  WhatsApp (somente números, ex: 5511999999999): " WHATSAPP
+while true; do
+  read -rp "  WhatsApp (somente números, ex: 5511999999999): " WHATSAPP
+  if [[ "$WHATSAPP" =~ ^[0-9]{10,15}$ ]] && [ "$WHATSAPP" != "5500000000000" ]; then
+    break
+  fi
+  echo "  ⚠️  Use somente números, com DDI+DDD (10 a 15 dígitos)."
+done
 read -rp "  E-mail de contato: "                EMAIL
 echo ""
 read -rp "  Cor principal hex (ex: #2563EB): "  COR_PRIMARIA
@@ -62,8 +68,8 @@ echo ""
 # ─── Copia template base ──────────────────────────────────
 cp -r "$TEMPLATE_DIR" "$DEST"
 
-# Remove arquivos que não são necessários no cliente
-rm -f "$DEST/bundle.css" "$DEST/bundle.js" "$DEST/index.html"
+# Remove o index gerado do template; ele será recriado pelo aplicar.sh
+rm -f "$DEST/index.html"
 
 # ─── Gera config.sh do cliente ────────────────────────────
 FONTE_CORPO="Inter"
@@ -99,7 +105,6 @@ FONTE_CORPO="Inter"
 HERO_BADGE="Bem-vindo a ${NOME_EMPRESA}"
 HERO_TITULO_1="${SLOGAN}"
 HERO_TITULO_2="com qualidade"
-HERO_DESTAQUE="qualidade"
 CTA_PRINCIPAL="Falar pelo WhatsApp"
 CTA_SECUNDARIO="Ver serviços"
 
@@ -136,31 +141,13 @@ CTA_FINAL_MICRO="Sem compromisso · Resposta rápida"
 
 META_TITULO="${NOME_EMPRESA} — ${SLOGAN}"
 META_DESC="${DESCRICAO}"
+SITE_URL="https://Porozin.github.io/landingpgcp/projects/${SLUG}/"
 
 GITHUB_USER="Porozin"
 GITHUB_REPO="landingpgcp"
 CONFIGEOF
 
 chmod +x "$DEST/config.sh"
-
-# ─── Gera os bundles CSS/JS ───────────────────────────────
-cat \
-  "$ROOT/rift-lp-base/_base/reset.css" \
-  "$ROOT/rift-lp-base/_base/tokens.css" \
-  "$ROOT/rift-lp-base/_base/typography.css" \
-  "$ROOT/rift-lp-base/_base/utilities.css" \
-  "$ROOT/rift-lp-base/_base/components/btn.css" \
-  "$ROOT/rift-lp-base/_base/components/nav.css" \
-  "$ROOT/rift-lp-base/_base/components/form.css" \
-  "$ROOT/rift-lp-base/_base/components/whatsapp-float.css" \
-  "$DEST/style.css" \
-  > "$DEST/bundle.css"
-
-cat \
-  "$ROOT/rift-lp-base/_js/nav.js" \
-  "$ROOT/rift-lp-base/_js/faq-accordion.js" \
-  "$ROOT/rift-lp-base/_js/smooth-scroll.js" \
-  > "$DEST/bundle.js"
 
 # ─── Aplica o tema inicial ────────────────────────────────
 cd "$DEST"

@@ -47,8 +47,7 @@ FONTE_CORPO="Inter"
 # ----------------------------------------------------
 HERO_BADGE="Novo — Lançando a Rift Studios"
 HERO_TITULO_1="Sua empresa com um site"
-HERO_TITULO_2="que realmente vende"
-HERO_DESTAQUE="realmente vende"      # palavra(s) com destaque visual
+HERO_TITULO_2="que realmente vende"  # segunda linha, exibida com destaque
 CTA_PRINCIPAL="Pedir orçamento no WhatsApp"
 CTA_SECUNDARIO="Ver serviços"
 
@@ -101,6 +100,9 @@ CTA_FINAL_MICRO="Sem compromisso · Resposta rápida · Entrega em 5 dias"
 # ----------------------------------------------------
 META_TITULO="$NOME_EMPRESA — $SLOGAN"
 META_DESC="$DESCRICAO"
+
+# URL pública final (usada em canonical, Open Graph e Twitter Card)
+SITE_URL="https://porozin.github.io/landingpgcp/projects/rift-studios-portfolio/"
 
 # ----------------------------------------------------
 # GITHUB PAGES

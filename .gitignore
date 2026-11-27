@@ -13,9 +13,5 @@ desktop.ini
 *.log
 /tmp/
 
-# Não versionar bundles (são gerados pelo script)
-# projects/*/bundle.css
-# projects/*/bundle.js
-
-# Não versionar o index gerado pelo aplicar.sh
-# (o index.html é o resultado final — SIM versionar)
+# O index.html gerado pelo aplicar.sh É versionado:
+# o GitHub Pages serve direto da branch main.
